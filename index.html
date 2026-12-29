@@ -543,16 +543,6 @@ input{font-family:inherit}
 @media (min-width:900px) and (min-aspect-ratio:11/10) and (max-height:760px){.remote{zoom:.76}}
 @media (min-width:900px) and (min-aspect-ratio:11/10) and (max-height:690px){.remote{zoom:.68}}
 @media (min-width:900px) and (min-aspect-ratio:11/10) and (max-height:620px){.remote{zoom:.6}}
-@media (min-width:900px) and (min-aspect-ratio:11/10) and (max-height:560px){.remote{zoom:.52}}
-@media (min-width:900px) and (min-aspect-ratio:11/10) and (max-height:500px){.remote{zoom:.45}}
-@media (min-width:900px) and (min-aspect-ratio:11/10) and (max-height:440px){.remote{zoom:.39}}
-/* orizzontale basso (telefono girato, anche APK): telecomando più
-   piccolo a destra, schermo TV più grande a sinistra */
-@media (min-width:900px) and (min-aspect-ratio:11/10) and (max-height:759px){
-  .wrap{padding:8px 12px 12px;gap:14px}
-  .tv{width:min(calc((100dvh - 24px)*16/9),calc(100vw - 190px))}
-  .foot{display:none}
-}
 /* ================================================================
    FONT SKY: tutte le scritte della Guida TV e le altre già in
    font Sky in Sky Text Regular vero, incorporato con @font-face
@@ -893,7 +883,7 @@ input{font-family:inherit}
   .wrap{flex-direction:row;align-items:center;justify-content:center;
     max-width:none;height:100vh;height:100dvh;padding:8px;gap:10px}
   .tv{position:static;flex:none;
-    width:min(calc((100vh - 16px)*16/9),calc((100dvh - 16px)*16/9),calc(100vw - 178px))}
+    width:min(calc((100vh - 16px)*16/9),calc((100dvh - 16px)*16/9),calc(100vw - 215px))}
   .remote{flex:none;margin:0}
   .foot{display:none}
 }
@@ -2614,7 +2604,7 @@ function fitRemote(){
   var remote=document.querySelector(".remote"),wrap=document.querySelector(".wrap");
   if(!remote||!wrap)return;
   var vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
-  if(vw>=900&&vw/vh>=1.1&&vh>=760){remote.style.zoom="";return} /* PC alto: come prima */
+  if(vw>=900&&vw/vh>=1.1){remote.style.zoom="";return} /* PC: come prima */
   remote.style.zoom="1";
   var rw=remote.offsetWidth,rh=remote.offsetHeight;
   var cs=getComputedStyle(wrap);
@@ -2624,13 +2614,10 @@ function fitRemote(){
   var scale;
   if(vw/vh<1.1){ /* verticale: schermo sopra, telecomando sotto */
     scale=(vh-tv.offsetHeight-padY-gap-2)/rh;
-    scale=Math.max(.45,Math.min(1,scale));
-  }else{ /* orizzontale: telecomando più piccolo (85% dello spazio
-            disponibile), intero senza tagli sopra/sotto anche sugli
-            schermi bassi dei telefoni girati, più spazio alla TV */
-    scale=Math.min((vh-padY-2)/rh,(vw-tv.offsetWidth-padX-gap-2)/rw)*.85;
-    scale=Math.max(.32,Math.min(.85,scale));
+  }else{ /* orizzontale da telefono: schermo a sinistra, telecomando a destra */
+    scale=Math.min((vh-padY-2)/rh,(vw-tv.offsetWidth-padX-gap-2)/rw);
   }
+  scale=Math.max(.45,Math.min(1,scale));
   remote.style.zoom=scale;
 }
 window.addEventListener("resize",fitRemote);
